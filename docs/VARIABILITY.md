@@ -1,3 +1,5 @@
-taille du plateau
-forme des tuiles
-contraintes sur le placement des tuiles : seulement verticale/horizontale
+- taille du plateau et sa forme : carré, hexagonne...
+- forme des tuiles : T, L, |, _, ...
+- contraintes sur le placement des tuiles : seulement verticale/horizontale, pas à coté de tuiles de la même couleur
+- fin : dernier pouvant poser une pièce, dernier pouvant faire un déplacement, ayant poser le plus de pièces
+- un trigger d'action: chacun son tour, dés, carte, random
