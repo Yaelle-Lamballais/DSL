@@ -1,0 +1,29 @@
+grammar UBlock
+
+entry Game: "Red:" redPlayer=STRING "Green:" greenPlayer=STRING (actions+=Action)+;
+
+// une seule action : placer une pièce
+// 1 type de tuile (1x2)
+Action: tuile=Tuile 'at' dest=Case;
+
+// simplification pour commencer : le plateau avec un taille définie : 6x6
+// amélioration : variabilité de la taille du plateau
+terminal Case: /[a-f][1-6]/; 
+
+Tuile returns string: Tuile_HORIZONTAL | Tuile_VERTICAL;
+// contrainte : joueur.euse Red pose ses tuiles verticalement, Green horizontalement
+Tuile_HORIZONTAL returns string: 'H' | 'horizontal';
+Tuile_VERTICAL returns string: 'V' | 'vertical';
+
+// contraintes : ne pas poser une tuile sur une case déjà pleine
+
+// fin de parties : un joueur est bloqué OU plateau rempli -> le premier joueur à ne pas pouvoir poser de pièce perd
+
+// properties : la taille du tableau impacte la longueur de la partie
+
+hidden terminal WS: /\s+/;
+terminal ID: /[_a-zA-Z][\w_]*/;
+terminal STRING: /"[^"]*"/;
+
+hidden terminal ML_COMMENT: /\/\*[\s\S]*?\*\//;
+hidden terminal SL_COMMENT: /\/\/[^\n\r]*/;
