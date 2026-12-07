@@ -1,0 +1,37 @@
+// blockus
+
+Blue: "Visaki"
+Yellow: "Léna"
+Red: "Jeanne"
+Green: "Yaëlle"
+
+Taille: 15
+Forme: Carré
+
+tuiles {
+  1 x Un
+  1 x Deux
+  1 x Trois
+  1 x Quatre
+  1 x l
+  1 x L
+  1 x Carre
+  1 x Z
+  1 x T
+}
+
+tuile Un : un
+tuile Deux : deux
+tuile Trois : trois
+tuile Quatre : quatre
+tuile l : l
+tuile L : L
+tuile Carre : carre
+tuile Z : z
+tuile T : t
+
+contrainte coin
+
+action Pose
+
+win by nbpoint
