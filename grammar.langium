@@ -4,13 +4,15 @@ grammar UBlock
 entry Game: 
     'Blue:' bluePlayer=STRING
     'Yellow:' yellowPlayer=STRING
-    'Red:' redPlayer=STRING
-    'Green:' greenPlayer=STRING
+    ('Red:' redPlayer=STRING)?
+    ('Green:' greenPlayer=STRING)?
+    'Taille:' taille=Taille
+    'Forme:' forme=Forme
     (actions+=Action)+
     'win' 'by' win=('blocked' | 'nbpoints');
 
 // Le nombre de joueurs (si utilisé ailleurs)
-terminal NbJoueur: /[2-4]/;
+terminal NbJoueur: /[2-4]/; // est ce vraiment utile ?
 
 // -----LE PLATEAU-------------------------------
 Forme returns string: 'Carré' | 'Hexagone';
