@@ -1,0 +1,1 @@
+Deux joueurs s'opposent sur une grille 6x6. Le premier joueur ne pose que des tuiles horizontalement et le second uniquement verticalement. Les tuiles sont de taille 2x1, chaque joueur pose une tuile à son tour et le perdant est la premier à ne plus pouvoir poser de nouvelle tuile.
