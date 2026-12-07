@@ -1,0 +1,15 @@
+Blue: "Bleu"
+Yellow: "Jaune"
+
+Taille: 6
+Forme: Carré
+
+tuiles {
+  9 x Deux
+}
+tuile Deux: deux
+
+contrainte
+action Pose 
+
+win by blocked
