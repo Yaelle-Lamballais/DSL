@@ -1,5 +1,5 @@
-Nombre de joueurs : de 2 à 4
-Taille du plateau : 15*15 (peut être à modifier si c'est trop facile, le jeu de base est en 20*20 mais il y a bcp plus de pièces pas faciles à décrire)
+Nombre de joueurs : 4
+Taille du plateau : 15*15
 Forme des tuiles : 
 - bloc de 1 case
 - bloc de 2*2 cases
