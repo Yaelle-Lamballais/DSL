@@ -10,7 +10,7 @@ entry Game:
     'Forme:' forme=FormePlateau
     tuiles=Les_Tuiles
     tuile+=Tuile+
-    'contrainte' coin?='coin'?
+    'contrainte' coin?='coin'? couleur?='couleur'?
     'action' action+=('Pose' | 'Deplacement' | 'PoseDeplacement')+
     'win' 'by' win=('blocked' | 'nbpoints');
 
