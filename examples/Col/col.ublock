@@ -1,0 +1,20 @@
+// col
+
+Blue: "Alice"
+Yellow: "Tom"
+
+Taille: 5
+Forme: Hexagone
+
+
+tuiles {
+  1 x Un
+}
+
+tuile Un : un
+
+contrainte couleur
+
+action Pose
+
+win by blocked

@@ -13,3 +13,7 @@ Nous avons choisi de nous pencher sur la famille des jeux de bloquage, et plus p
 	
 > [!IMPORTANT]
 > Faire correspondre une variante que l'on pourra faire avec notre DSL aux jeux sur ludii (à vérifier que c'est possible en observant les descriptifs informels des jeux cités).
+
+
+> [!NOTE]
+> lien playground : https://blog.mathieuacher.com/langium-playground/
