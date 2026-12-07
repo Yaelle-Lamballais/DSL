@@ -1,0 +1,26 @@
+// blockus
+
+Blue: "Alice"
+Yellow: "Tom"
+
+Taille: 8
+Forme: Carré
+
+
+tuiles {
+  1 x Un
+  1 x Deux
+  1 x Trois
+  1 x Quatre
+}
+
+tuile Un : un
+tuile Deux : deux
+tuile Trois : trois
+tuile Quatre : quatre
+
+contrainte coin
+
+action Pose
+
+win by blocked
