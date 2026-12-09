@@ -1,0 +1,21 @@
+Blue: "Peeta"
+Yellow: "Katniss"
+Red: "Finnick"
+Green: "Primerose"
+Taille: 15
+Forme: Carré
+tuiles {
+    2 x UN
+    2 x leL
+    2 x leT
+}
+tuile UN: un
+tuile leL: L
+tuile leT: T
+
+
+contrainte couleur 
+
+action Pose
+
+win by nbpoints

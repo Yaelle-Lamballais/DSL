@@ -20,6 +20,15 @@ export function generateJavaScript(model: Game, filePath: string, destination: s
         "use strict";
 
         console.log('UBlock');
+        
+        console.log('Partie : ${model.bluePlayer} (Blue) contre ${model.yellowPlayer} (Yellow) contre ${model.redPlayer} (Red) contre ${model.greenPlayer} (Green)');
+        console.log('Taille du plateau: ${model.taille}');
+        console.log('Forme du plateau: ${model.forme}');
+        console.log('Les tuiles définies pour cette partie : ${model.tuiles}');
+        console.log('contraintes par coin ?: ${model.coin}');
+        console.log('contraintes par couleur ?: ${model.couleur}');
+        console.log('actions possibles: ${model.action}');
+        console.log('win ?: ${model.win}');
     `.appendNewLineIfNotEmpty();
 
     if (!fs.existsSync(data.destination)) {

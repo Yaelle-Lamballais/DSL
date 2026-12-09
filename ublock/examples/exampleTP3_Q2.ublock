@@ -1,11 +1,13 @@
-Blue: "Alice"
-Yellow: "Bob"
+Blue: "Haymitch"
+Yellow: "Katniss"
 Taille: 8
-Forme: Carré
+Forme: Hexagone
 tuiles {
     2 x UN
+    2 x leL
 }
 tuile UN: un
+tuile leL: L
 contrainte coin
 action Pose
 win by blocked
