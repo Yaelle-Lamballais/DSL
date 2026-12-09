@@ -30,8 +30,7 @@ description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de F
 > ``` 
 > npm run langium:generate
 > npm run build
-> node packages/cli/bin/cli.js generate examples/XXXXXX.ublock
-```
+> node packages/cli/bin/cli.js generate examples/XXXXXX.ublock```
 
 
 
