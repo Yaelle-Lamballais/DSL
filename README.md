@@ -11,7 +11,7 @@ Nous avons choisi de nous pencher sur la famille des jeux de bloquage, et plus p
 	- blocus
 
 
-> [!TIPS]
+> [!TIP]
 > **TODO**
 > - TP1 : **docs/domain-analysis.md** - "les concepts de vos jeux et leurs variantes, d’après vos sources ; comment Ludii les décrit, et ce que vous en retenez ou non ; ce que votre DSL couvrira,ce qu’il laissera de côté, et pourquoi."
 > - TP1 : **docs/state-of-the-art.md** - "comparez au moins 5 références : langages de
