@@ -6,7 +6,7 @@ entry Game:
     'Yellow:' yellowPlayer=STRING
     ('Red:' redPlayer=STRING)?
     ('Green:' greenPlayer=STRING)?
-    'Taille:' taille=Taille
+    'Taille:' taille=INT 
     'Forme:' forme=FormePlateau
     tuiles=Les_Tuiles
     tuile+=Tuile+
@@ -14,16 +14,12 @@ entry Game:
     'action' action+=('Pose' | 'Deplacement' | 'PoseDeplacement')+
     'win' 'by' win=('blocked' | 'nbpoints');
 
-// Le nombre de joueurs (si utilisé ailleurs)
-terminal NbJoueur: /[2-4]/; // est ce vraiment utile ?
+//terminal NbJoueur: /[2-4]/; // c'est pas utile en fait
 
 // -----LE PLATEAU-------------------------------
 FormePlateau returns string: 'Carré' | 'Hexagone';
-terminal Taille: /[1-9][0-9]?/;
+//terminal Taille: /[2-9][0-9]?/;
 
-
-// On définit Case comme un identifiant (ex: A1, B2) que le compilateur validera.
-terminal Case: /[a-zA-Z][0-9]+/;
 
 // -------LES TUILLES------------------------------
 // Orientation : 0: normal, 1: 90 droite, 2: 180, 3: 90 gauche
@@ -39,22 +35,28 @@ TuileEntry:
 Tuile:
   'tuile' name=ID ':' (orientation=Orientation)? forme=Forme;
 
-Orientation returns string: '0' | '1' | '2' | '3';
+Orientation returns string: INT; //'0' | '1' | '2' | '3';
 
 Forme returns string: 'un' | 'deux' | 'trois' | 'quatre' |  'l' | 'L' | 'carre' | 'Z' | 'T';
 
+// exemple de tuiles : 
+//          tuile UN: un
+//          tuile leL: L
+
 
 // Une tuile peut recouvrir plusieurs cases
-Emplacement: 'Emplacement' '{' emplacement+=Case+ '}';
+//terminal Case: /[a-zA-Z][0-9]+/;
+Emplacement: 
+    'Emplacement' '{' emplacement+=ID+ '}';
 
 // ---- L'ACTION----------
 Action: Pose | Deplacement;
 
 Pose: 
-    tuile=Tuile 'at' dest=Emplacement ('in' orientation=Orientation)?;
+    tuile=[Tuile:ID] 'at' dest=Emplacement ('in' orientation=Orientation)?;
 
 Deplacement: 
-    tuile=Tuile 'from' src=Emplacement 'to' dest=Emplacement;
+    tuile=[Tuile:ID] 'from' src=Emplacement 'to' dest=Emplacement;
 
 // ----- LES CONTRAINTES ------
 // CONTRAINTES Variante Léna (pt de variation): les couleurs (à spécifier dans la grammaire et prog)

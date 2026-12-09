@@ -1,5 +1,5 @@
-import type { UBlock } from 'ublock-language';
-import { createUblockServices, UblockLanguageMetaData } from 'ublock-language';
+import type { Game } from 'u-block-language';
+import { createUBlockServices, UBlockLanguageMetaData } from 'u-block-language';
 import chalk from 'chalk';
 import { Command } from 'commander';
 import { extractAstNode } from './util.js';
@@ -14,8 +14,8 @@ const packagePath = path.resolve(__dirname, '..', 'package.json');
 const packageContent = await fs.readFile(packagePath, 'utf-8');
 
 export const generateAction = async (fileName: string, opts: GenerateOptions): Promise<void> => {
-    const services = createUblockServices(NodeFileSystem).Ublock;
-    const model = await extractAstNode<UBlock>(fileName, services);
+    const services = createUBlockServices(NodeFileSystem).UBlock;
+    const model = await extractAstNode<Game>(fileName, services);
     const generatedFilePath = generateJavaScript(model, fileName, opts.destination);
     console.log(chalk.green(`JavaScript code generated successfully: ${generatedFilePath}`));
 };
@@ -29,7 +29,7 @@ export default function(): void {
 
     program.version(JSON.parse(packageContent).version);
 
-    const fileExtensions = UblockLanguageMetaData.fileExtensions.join(', ');
+    const fileExtensions = UBlockLanguageMetaData.fileExtensions.join(', ');
     program
         .command('generate')
         .argument('<file>', `source file (possible file extensions: ${fileExtensions})`)

@@ -1,14 +1,14 @@
 {
-    "projectName": "Ublock",
+    "projectName": "UBlock",
     "languages": [
         {
-            "id": "ublock",
-            "grammar": "src/ublock.langium",
+            "id": "u-block",
+            "grammar": "src/u-block.langium",
             "fileExtensions": [
-                ".ub"
+                ".ublock"
             ],
             "textMate": {
-                "out": "syntaxes/ublock.tmLanguage.json"
+                "out": "syntaxes/u-block.tmLanguage.json"
             }
         }
     ],

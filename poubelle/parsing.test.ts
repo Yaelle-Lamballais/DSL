@@ -2,16 +2,16 @@ import { beforeAll, describe, expect, test } from "vitest";
 import { EmptyFileSystem, type LangiumDocument } from "langium";
 import { expandToString as s } from "langium/generate";
 import { parseHelper } from "langium/test";
-import type { UBlock } from "ublock-language";
-import { createUblockServices, isUBlock } from "ublock-language";
+import type { Game } from "u-block-language";
+import { createUBlockServices, isGame } from "u-block-language";
 
-let services: ReturnType<typeof createUblockServices>;
-let parse:    ReturnType<typeof parseHelper<UBlock>>;
-let document: LangiumDocument<UBlock> | undefined;
+let services: ReturnType<typeof createUBlockServices>;
+let parse:    ReturnType<typeof parseHelper<Game>>;
+let document: LangiumDocument<Game> | undefined;
 
 beforeAll(async () => {
-    services = createUblockServices(EmptyFileSystem);
-    parse = parseHelper<UBlock>(services.Ublock);
+    services = createUBlockServices(EmptyFileSystem);
+    parse = parseHelper<Game>(services.UBlock);
 
     // activate the following if your linking test requires elements from a built-in library, for example
     // await services.shared.workspace.WorkspaceManager.initializeWorkspace([]);
@@ -19,7 +19,7 @@ beforeAll(async () => {
 
 describe('Parsing tests', () => {
 
-    test('parse simple UBlock', async () => {
+    test('parse simple Game', async () => {
         document = await parse(`
             person Langium
             Hello Langium!
@@ -55,6 +55,6 @@ function checkDocumentValid(document: LangiumDocument): string | undefined {
           ${document.parseResult.parserErrors.map(e => e.message).join('\n  ')}
     `
         || document.parseResult.value === undefined && `ParseResult is 'undefined'.`
-        || !isUBlock(document.parseResult.value) && `Root AST object is a ${document.parseResult.value.$type}, expected a 'UBlock'.`
+        || !isGame(document.parseResult.value) && `Root AST object is a ${document.parseResult.value.$type}, expected a 'Game'.`
         || undefined;
 }

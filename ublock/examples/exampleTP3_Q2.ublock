@@ -1,0 +1,11 @@
+Blue: "Alice"
+Yellow: "Bob"
+Taille: 8
+Forme: Carré
+tuiles {
+    2 x UN
+}
+tuile UN: un
+contrainte coin
+action Pose
+win by blocked

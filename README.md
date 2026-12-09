@@ -1,7 +1,7 @@
 # DSL
 
 Notre groupe est composé de Léna BEUST, Jeanne BILLON, Yaëlle LAMBALLAIS et Visaki NITHIANANTHAM.
-Nous avons choisi de nous pencher sur la famille des jeux de bloquage, et plus précisément les jeux consistant à poser des tuiles sur un plateau, en empêchant l'adversaire de poser les siennes. La taille et la forme du plateau peuvent varier, comme celles des tuiles. Notre jeu s'appelle **UBlock**
+Nous avons choisi de nous pencher sur la famille des jeux de bloquage, et plus précisément les jeux consistant à poser des tuiles sur un plateau, en empêchant l'adversaire de poser les siennes. La taille et la forme du plateau peuvent varier, comme celles des tuiles. Notre jeu s'appelle **UBlock**.
 
 
 - **exemples de jeux** : 
@@ -11,8 +11,7 @@ Nous avons choisi de nous pencher sur la famille des jeux de bloquage, et plus p
 	- blocus
 
 
-> [!TIP]
-> **TODO**
+> [!TIP] **TODO**
 > - TP1 : **docs/domain-analysis.md** - "les concepts de vos jeux et leurs variantes, d’après vos sources ; comment Ludii les décrit, et ce que vous en retenez ou non ; ce que votre DSL couvrira,ce qu’il laissera de côté, et pourquoi."
 > - TP1 : **docs/state-of-the-art.md** - "comparez au moins 5 références : langages de
 description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de Fairy-Stockfish…), rendu et jeu en TypeScript/JavaScript, IA et solveurs, formats et protocoles (PGN, FEN, UCI, SGF, GTP…), dont au moins 2 formats ou protocoles. Concluez en une demi-page : en quoi votre DSL se distingue-t-il de l’existant ?"
@@ -21,9 +20,7 @@ description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de F
 > - TP2 : **docs/COVERAGE.md** - "un tableau règle → programmes qui l’utilisent. Une règle que rien n’utilise est à supprimer, ou elle signale un programme manquant."
 > - TP2 : **docs/SYNTAX.md** - "une à deux pages : apprendre votre DSL à quelqu’un qui connaît vos jeux mais pas votre langage. Du plus simple au plus riche, chaque construction illustrée par un extrait qui passe dans le playground. Testez-le : donnez-le à un autre groupe, ou à un LLM, avec la description d’une variante. Le programme obtenu passe-t-il ? Notez le résultat à la fin du tutoriel."
 > - TP2 : **examples/invalid** - " Ajoutez quelques programmes que la grammaire doit rejeter (examples/invalid/), en commentant pourquoi."
-	
-> [!IMPORTANT]
-> Faire correspondre une variante que l'on pourra faire avec notre DSL aux jeux sur ludii (à vérifier que c'est possible en observant les descriptifs informels des jeux cités).
+> - TP3
 
 
 > [!NOTE]

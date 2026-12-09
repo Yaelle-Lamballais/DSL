@@ -12,31 +12,31 @@
     ],
     "contributes": {
         "languages": [{
-            "id": "ublock",
-            "aliases": ["Ublock", "ublock"],
-            "extensions": [".ub"],
+            "id": "u-block",
+            "aliases": ["UBlock", "u-block"],
+            "extensions": [".ublock"],
             "configuration": "./language-configuration.json"
         }],
         "grammars": [{
-            "language": "ublock",
-            "scopeName": "source.ublock",
-            "path": "syntaxes/ublock.tmLanguage.json"
+            "language": "u-block",
+            "scopeName": "source.u-block",
+            "path": "syntaxes/u-block.tmLanguage.json"
         }]
     },
     "activationEvents": [
-        "onLanguage:ublock"
+        "onLanguage:u-block"
     ],
     "main": "./out/extension/main.cjs",
     "scripts": {
         "clean": "shx rm -fr *.tsbuildinfo out syntaxes",
         "vscode:prepublish": "npm run build",
-        "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/ublock.tmLanguage.json ./syntaxes/ublock.tmLanguage.json",
+        "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/u-block.tmLanguage.json ./syntaxes/u-block.tmLanguage.json",
         "build": "npm run build:prepare && tsc -b tsconfig.json && node esbuild.mjs",
         "build:clean": "npm run clean && npm run build",
         "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\""
     },
     "dependencies": {
-        "ublock-language": "0.0.1",
+        "u-block-language": "0.0.1",
         "vscode-languageclient": "~10.1.0",
         "vscode-languageserver": "~10.1.0"
     },

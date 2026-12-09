@@ -1,4 +1,4 @@
-grammar UBlock
+grammar ublock
 
 // -------LES JOUEUR.EUSES------------------------
 entry Game: 

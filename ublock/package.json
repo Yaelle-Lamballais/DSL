@@ -1,5 +1,5 @@
 {
-    "name": "ublock-workspace",
+    "name": "u-block-workspace",
     "description": "Base workspace package",
     "version": "0.0.1",
     "type": "module",

@@ -1,5 +1,5 @@
 {
-    "name": "ublock-language",
+    "name": "u-block-language",
     "description": "The language specific package",
     "version": "0.0.1",
     "type": "module",

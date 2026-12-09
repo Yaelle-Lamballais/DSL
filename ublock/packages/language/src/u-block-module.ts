@@ -1,14 +1,14 @@
 import { type Module, inject } from 'langium';
 import { createDefaultModule, createDefaultSharedModule, type DefaultSharedModuleContext, type LangiumServices, type LangiumSharedServices, type PartialLangiumServices } from 'langium/lsp';
-import { UblockGeneratedModule, UblockGeneratedSharedModule } from './generated/module.js';
-import { UblockValidator, registerValidationChecks } from './ublock-validator.js';
+import { UBlockGeneratedModule, UBlockGeneratedSharedModule } from './generated/module.js';
+import { UBlockValidator, registerValidationChecks } from './u-block-validator.js';
 
 /**
  * Declaration of custom services - add your own service classes here.
  */
-export type UblockAddedServices = {
+export type UBlockAddedServices = {
     validation: {
-        UblockValidator: UblockValidator
+        UBlockValidator: UBlockValidator
     }
 }
 
@@ -16,16 +16,16 @@ export type UblockAddedServices = {
  * Union of Langium default services and your custom services - use this as constructor parameter
  * of custom service classes.
  */
-export type UblockServices = LangiumServices & UblockAddedServices
+export type UBlockServices = LangiumServices & UBlockAddedServices
 
 /**
  * Dependency injection module that overrides Langium default services and contributes the
  * declared custom services. The Langium defaults can be partially specified to override only
  * selected services, while the custom services must be fully specified.
  */
-export const UblockModule: Module<UblockServices, PartialLangiumServices & UblockAddedServices> = {
+export const UBlockModule: Module<UBlockServices, PartialLangiumServices & UBlockAddedServices> = {
     validation: {
-        UblockValidator: () => new UblockValidator()
+        UBlockValidator: () => new UBlockValidator()
     }
 };
 
@@ -44,25 +44,25 @@ export const UblockModule: Module<UblockServices, PartialLangiumServices & Ubloc
  * @param context Optional module context with the LSP connection
  * @returns An object wrapping the shared services and the language-specific services
  */
-export function createUblockServices(context: DefaultSharedModuleContext): {
+export function createUBlockServices(context: DefaultSharedModuleContext): {
     shared: LangiumSharedServices,
-    Ublock: UblockServices
+    UBlock: UBlockServices
 } {
     const shared = inject(
         createDefaultSharedModule(context),
-        UblockGeneratedSharedModule
+        UBlockGeneratedSharedModule
     );
-    const Ublock = inject(
+    const UBlock = inject(
         createDefaultModule({ shared }),
-        UblockGeneratedModule,
-        UblockModule
+        UBlockGeneratedModule,
+        UBlockModule
     );
-    shared.ServiceRegistry.register(Ublock);
-    registerValidationChecks(Ublock);
+    shared.ServiceRegistry.register(UBlock);
+    registerValidationChecks(UBlock);
     if (!context.connection) {
         // We don't run inside a language server
         // Therefore, initialize the configuration provider instantly
         shared.workspace.ConfigurationProvider.initialized({});
     }
-    return { shared, Ublock };
+    return { shared, UBlock };
 }

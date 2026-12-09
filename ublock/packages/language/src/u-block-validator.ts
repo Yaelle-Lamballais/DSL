@@ -1,15 +1,15 @@
-import type { ValidationAcceptor, ValidationChecks } from 'langium';
-import type { UblockAstType, Person } from './generated/ast.js';
-import type { UblockServices } from './ublock-module.js';
+import type { ValidationChecks } from 'langium';
+import type { UBlockAstType } from './generated/ast.js';
+import type { UBlockServices } from './u-block-module.js';
 
 /**
  * Register custom validation checks.
  */
-export function registerValidationChecks(services: UblockServices) {
+export function registerValidationChecks(services: UBlockServices) {
     const registry = services.validation.ValidationRegistry;
-    const validator = services.validation.UblockValidator;
-    const checks: ValidationChecks<UblockAstType> = {
-        Person: validator.checkPersonStartsWithCapital
+    const validator = services.validation.UBlockValidator;
+    const checks: ValidationChecks<UBlockAstType> = {
+        //Person: validator.checkPersonStartsWithCapital
     };
     registry.register(checks, validator);
 }
@@ -17,9 +17,9 @@ export function registerValidationChecks(services: UblockServices) {
 /**
  * Implementation of custom validations.
  */
-export class UblockValidator {
-    /*
+export class UBlockValidator {
 
+    /*
     checkPersonStartsWithCapital(person: Person, accept: ValidationAcceptor): void {
         if (person.name) {
             const firstChar = person.name.substring(0, 1);
@@ -28,6 +28,6 @@ export class UblockValidator {
             }
         }
     }
-        */
+    */
 
 }
