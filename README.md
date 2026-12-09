@@ -11,7 +11,7 @@ Nous avons choisi de nous pencher sur la famille des jeux de bloquage, et plus p
 	- blocus
 
 
-> [!TIP] 
+> [!IMPORTANT] 
 > **TODO**
 > - TP1 : **docs/domain-analysis.md** - "les concepts de vos jeux et leurs variantes, d’après vos sources ; comment Ludii les décrit, et ce que vous en retenez ou non ; ce que votre DSL couvrira,ce qu’il laissera de côté, et pourquoi."
 > - TP1 : **docs/state-of-the-art.md** - "comparez au moins 5 références : langages de
@@ -23,7 +23,9 @@ description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de F
 > - TP2 : **examples/invalid** - " Ajoutez quelques programmes que la grammaire doit rejeter (examples/invalid/), en commentant pourquoi."
 > - TP3 : **Q6->fin**
 
-> [!IMPORTANT]
+
+
+> [!TIP]
 > **TP3** : pour lancer une génération d'un fichier .ublock à partir de la grammaire
 > ``` 
 > npm run langium:generate
@@ -31,6 +33,9 @@ description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de F
 > node packages/cli/bin/cli.js generate examples/XXXXXX.ublock
 ```
 > Au préalable, il faut avoir écrit le fichier XXXXX.ublock qui définit les paramètres d'une partie (nb de joueur·euse·s, forme plateau...). Suite à ça, le fichier generated/XXXXX.js est créé.
+
+
+
 
 > [!NOTE]
 > lien playground : https://blog.mathieuacher.com/langium-playground/
