@@ -26,12 +26,11 @@ description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de F
 
 
 > [!TIP]
-> **TP3** : pour lancer une génération d'un fichier .ublock à partir de la grammaire. Au préalable, il faut avoir écrit le fichier XXXXX.ublock qui définit les paramètres d'une partie (nb de joueur·euse·s, forme plateau...). Suite à ça, le fichier generated/XXXXX.js est créé.
+> **TP3** : pour lancer une génération d'un fichier .ublock à partir de la grammaire. Au préalable, il faut avoir écrit le fichier XXXXX.ublock qui définit les paramètres d'une partie (nb de joueur·euse·s, forme plateau...). Suite à ça, le fichier generated/XXXXX.js est créé. Le mot 'generate' peut être remplacé par 'ast' pour générer l'ast de XXXXX.ublock
 > ``` 
 > npm run langium:generate
 > npm run build
 > node packages/cli/bin/cli.js generate examples/XXXXXX.ublock```
-> Le mot 'generate' peut être remplacé par 'ast' pour générer l'ast de XXXXX.ublock
 
 
 
