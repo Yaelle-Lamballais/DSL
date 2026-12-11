@@ -31,6 +31,7 @@ description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de F
 > npm run langium:generate
 > npm run build
 > node packages/cli/bin/cli.js generate examples/XXXXXX.ublock```
+> Le mot 'generate' peut être remplacé par 'ast' pour générer l'ast de XXXXX.ublock
 
 
 
