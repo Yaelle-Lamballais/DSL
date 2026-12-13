@@ -1,0 +1,84 @@
+' diagramme UML construit à partir de ublock/packages/language/src/generated/ast.ts
+
+@startuml
+
+class Game {
+    + bluePlayer : string
+    + yellowPlayer : string
+    + redPlayer? : string
+    + greenPlayer? : string
+    + taille : string
+    + forme : FormePlateau
+    + contrainte : Array<'coin' | 'couleur'>
+    + action : 'Pose' | 'PoseDeplacement'
+    + win : 'blocked' | 'nbpoints'
+}
+
+class Les_Tuiles
+
+class TuileEntry {
+    + count : string
+}
+
+class Tuile {
+    + name : string
+    + orientation? : Orientation
+    + forme : Forme
+}
+
+class Emplacement {
+    + emplacement : Array<string>
+}
+
+abstract class Action <<type Action = Deplacement | Pose>>
+
+class Pose {
+    + orientation? : Orientation
+}
+
+class Deplacement
+
+
+class FormePlateau <<type>> {
+    'Carré' | 'Hexagone'
+}
+
+class Forme <<type>> {
+    'un' | 'deux' | 'trois' | 'quatre' | 'l'
+    | 'L' | 'carre' | 'Z' | 'T'
+}
+
+class Orientation <<type>> {
+    string (INT)
+}
+
+
+
+
+
+Game *-- "1" Les_Tuiles : tuiles
+Game *-- "0..*" Tuile : tuile
+Les_Tuiles *-- "0..*" TuileEntry : entries
+Pose *-- "1" Emplacement : dest
+Deplacement *-- "1" Emplacement : src
+Deplacement *-- "1" Emplacement : dest
+
+
+
+TuileEntry --> "1" Tuile : tuile
+Pose --> "1" Tuile : tuile
+Deplacement --> "1" Tuile : tuile
+
+
+
+Action <|-- Pose
+Action <|-- Deplacement
+
+
+
+Game ..> FormePlateau
+Tuile ..> Forme
+Tuile ..> Orientation
+Pose ..> Orientation
+
+@enduml

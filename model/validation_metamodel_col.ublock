@@ -1,0 +1,18 @@
+// même genre d'exemple que dans 'ublock/examples/exampleTP3_Q2.ublock'
+// pour valider la variante Ludii (Col) d'un jeu sur plateau hexagonal avec contrainte de couleur
+
+Blue: "Haymitch"
+Yellow: "Katniss"
+Taille: 8
+Forme: Hexagone
+tuiles {
+    10 x UN  // 10 pièces/joueur au début
+}
+tuile UN: un
+
+contrainte couleur
+
+action Pose
+
+win by blocked
+

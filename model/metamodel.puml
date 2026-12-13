@@ -1,0 +1,121 @@
+@startuml
+
+' la partie
+class Game {
+    - bluePlayer : String
+    - yellowPlayer : String
+    - redPlayer : String [0..1]
+    - greenPlayer : String [0..1]
+    - contrainte : Contrainte 
+    - actionAutorisee : ActionType
+    - win : Win
+}
+
+enum Contrainte {
+    coin
+    couleur
+    coin_et_couleur
+}
+
+enum ActionType {
+    pose
+    pose_et_deplacement
+}
+
+enum Win {
+    blocked
+    nbpoints
+}
+
+
+
+' le plateau et ses caractéristiques
+class Plateau {
+    - taille : int
+}
+
+enum FormePlateau {
+    Carre
+    Hexagone
+}
+
+
+
+
+' les tuiles et leurs caractéristiques
+class Les_Tuiles
+
+class TuileEntry {
+    - count : int
+}
+
+class Tuile {
+    - name : String
+    - orientation : int [0..1]
+    - forme : FormeTuile
+}
+
+enum FormeTuile {
+    un
+    deux
+    trois
+    quatre
+    l
+    L
+    carre
+    Z
+    T
+}
+
+
+
+
+
+' actions faites
+class Emplacement {
+    - cases : List<String>
+}
+
+abstract class Action {
+}
+
+class Pose {
+    - orientation : int [0..1]
+}
+
+class Deplacement {
+}
+
+
+
+
+
+
+
+Game *-- "1" Plateau
+Game *-- "1" Les_Tuiles
+Game *-- "1..*" Tuile : définit
+Game o-- "0..*" Action : définit
+
+Plateau --> "1" FormePlateau
+
+Les_Tuiles *-- "1..*" TuileEntry
+TuileEntry --> "1" Tuile : référence
+
+Tuile --> "1" FormeTuile : a pour forme
+
+Game --> "0..1" Contrainte 
+Game --> "1..*" ActionType
+Game --> "1" Win
+
+Action <|-- Pose
+Action <|-- Deplacement
+
+Action --> "1" Tuile : utilise
+Pose --> "1" Emplacement : dest
+Deplacement --> "1" Emplacement : src
+Deplacement --> "1" Emplacement : dest
+
+
+
+@enduml

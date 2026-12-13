@@ -1,0 +1,36 @@
+// même genre d'exemple que 'ublock/examples/exampleTP3_Q5.ublock'
+// pour valider la variante non décrite sur Ludii (Blockus) d'un jeu sur plateau carré avec contrainte de coin et victoire par nb de points
+
+Blue: "Peeta"
+Yellow: "Katniss"
+Red: "Finnick"
+Green: "Primerose"
+Taille: 15
+Forme: Carré
+tuiles { // une pièce de chaque type par joueur au début
+    1 x UN
+    1 x DEUX
+    1 x TROIS
+    1 x QUATRE
+    1 x leI
+    1 x leL
+    1 x leCarre
+    1 x leT
+}
+tuile UN: un
+tuile DEUX: deux
+tuile TROIS: trois
+tuile QUATRE: quatre
+tuile leI : I
+tuile leL: L
+tuile leCarre: carre
+tuile leZ: Z
+tuile leT: T
+
+
+
+contrainte coins 
+
+action Pose
+
+win by nbpoints
