@@ -66,14 +66,14 @@ export const astAction = async (fileName: string): Promise<void> => {
 {
   "$type": "Game",
   "bluePlayer": "Haymitch",
-  "yellowPlayer": "Katniss", <----- on a que les options écrites (les non obligatoires (?) non renseignées ne sont pas présentes (yeay))
+  "yellowPlayer": "Katniss",      <--- les joueurs non renseignés car pas obligatoires sont pas présent (yeay)
   "taille": 8,
-  "forme": "Carré",
+  "forme": "Hexagone",
   "tuiles": {
     "$type": "Les_Tuiles",
     "entries": [
       {
-        "$type": "TuileEntry",       <---- on voit que les noms ('UN') sont remplacés par des références à des ID de tuiles
+        "$type": "TuileEntry",
         "count": 2,
         "tuile": {
           "$ref": "#/tuile@0"
@@ -83,7 +83,7 @@ export const astAction = async (fileName: string): Promise<void> => {
         "$type": "TuileEntry",
         "count": 2,
         "tuile": {
-          "$ref": "#/tuile@1"
+          "$ref": "#/tuile@1"     <---- plus de valeurs brutes mais des ref
         }
       }
     ]
@@ -91,7 +91,7 @@ export const astAction = async (fileName: string): Promise<void> => {
   "tuile": [
     {
       "$type": "Tuile",
-      "name": "UN",
+      "name": "UN", 
       "forme": "un"
     },
     {
@@ -100,14 +100,14 @@ export const astAction = async (fileName: string): Promise<void> => {
       "forme": "L"
     }
   ],
-  "coin": true,
+  "contraine": [
+    "coin"
+  ],
   "action": [
     "Pose"
   ],
-  "win": "blocked",
-  "couleur": false
+  "win": "blocked"
 }
-
 
 */
 
@@ -164,12 +164,14 @@ export const astAction = async (fileName: string): Promise<void> => {
       "forme": "T"
     }
   ],
-  "couleur": true,
+  "contraine": [
+    "couleur"
+  ],
   "action": [
     "Pose"
   ],
-  "win": "nbpoints",
-  "coin": false
+  "win": "nbpoints"
 }
+
 
 */

@@ -25,8 +25,7 @@ export function generateJavaScript(model: Game, filePath: string, destination: s
         console.log('Taille du plateau: ${model.taille}');
         console.log('Forme du plateau: ${model.forme}');
         console.log('Les tuiles définies pour cette partie : ${model.tuiles}');
-        console.log('contraintes par coin ?: ${model.coin}');
-        console.log('contraintes par couleur ?: ${model.couleur}');
+        console.log('contraintes ?: ${model.contraine}');
         console.log('actions possibles: ${model.action}');
         console.log('win ?: ${model.win}');
     `.appendNewLineIfNotEmpty();
