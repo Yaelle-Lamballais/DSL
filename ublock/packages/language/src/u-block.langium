@@ -10,8 +10,8 @@ entry Game:
     'Forme:' forme=FormePlateau
     tuiles=Les_Tuiles
     tuile+=Tuile+
-    'contrainte' contraine=('coin' | 'couleur' | 'coin&couleur')
-    'action' action+=('Pose' | 'Deplacement' | 'PoseDeplacement')+
+    'contrainte' contraine+=('coin' | 'couleur')+
+    'action' action+=('Pose' | 'PoseDeplacement')+
     'win' 'by' win=('blocked' | 'nbpoints');
 
 //terminal NbJoueur: /[2-4]/; // c'est pas utile en fait
