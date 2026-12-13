@@ -11,7 +11,7 @@ entry Game:
     tuiles=Les_Tuiles
     tuile+=Tuile+
     'contrainte' contraine+=('coin' | 'couleur')+
-    'action' action+=('Pose' | 'PoseDeplacement')+
+    'action' action=('Pose' | 'PoseDeplacement')
     'win' 'by' win=('blocked' | 'nbpoints');
 
 //terminal NbJoueur: /[2-4]/; // c'est pas utile en fait
