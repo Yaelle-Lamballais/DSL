@@ -13,7 +13,9 @@ async function assertModelNoErrors(modelText: string): Promise<Game> {
     const doc = await parseDocument<Game>(services, modelText);
     await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
     const model = doc.parseResult.value as Game;
-    expect(model.$document?.diagnostics?.length).toBe(0);
+    expect(model.$document?.diagnostics?.map(d =>
+    `ligne ${d.range.start.line + 1}, col ${d.range.start.character + 1} : ${d.message}`
+)).toEqual([]);
     return model;
 }
 
