@@ -3,22 +3,24 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { EmptyFileSystem } from 'langium';
 import { parseDocument } from 'langium/test';
-import { createUBlockServices, isMove, type UBlock } from 'ublock-language';
+import { createUBlockServices } from '../src/u-block-module.js';
+import type { Game } from '../src/generated/ast.js';
 
+const services = createUBlockServices(EmptyFileSystem).UBlock;
 
-async function assertModelNoErrors(modelText: string): Promise<UBlock> {
-    const services = createUblockServices(EmptyFileSystem).Ublock;
-    const doc = await parseDocument(services, modelText);
+async function assertModelNoErrors(modelText: string): Promise<Game> {
+    const services = createUBlockServices(EmptyFileSystem).Ublock;
+    const doc = await parseDocument<Game>(services, modelText);
     await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
-    const model = doc.parseResult.value as UBlock;
+    const model = doc.parseResult.value as Game;
     expect(model.$document?.diagnostics?.length).toBe(0);
     return model;
 }
 
 /** Returns the lines where an error is reported. */
 async function assertModelErrors(modelText: string): Promise<number[]> {
-    const services = createUblockServices(EmptyFileSystem).UBlock;
-    const doc = await parseDocument(services, modelText);
+    const services = createUBlockServices(EmptyFileSystem).Ublock;
+    const doc = await parseDocument<Game>(services, modelText);
     await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
     const diagnostics = doc.diagnostics ?? [];
     expect(diagnostics.length).toBeGreaterThan(0);
