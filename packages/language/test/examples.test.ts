@@ -24,3 +24,48 @@ async function assertModelErrors(modelText: string): Promise<number[]> {
     expect(diagnostics.length).toBeGreaterThan(0);
     return diagnostics.map(d => d.range.start.line + 1);
 }
+
+describe('Test the AST', () => {
+    test('Domineering, test qui passe', async () => {
+        const game = await assertModelNoErrors(`
+        Blue: "Bleu"
+        Yellow: "Jaune"
+
+        Taille: 6
+        Forme: Carré
+
+        tuiles {
+          9 x Deux
+        }
+        tuile Deux: deux
+
+        contrainte
+        action Pose 
+
+        win by blocked
+        `);
+        expect(game.cards.tuiles.length).toBe(1);
+        expect(game.action).toBe('Pose');
+    });
+    test('Domineering, test qui passe pas', async () => {
+        const game = await assertModelNoErrors(`
+        Blue: "Bleu"
+        Yellow: "Jaune"
+
+        Taille: 6
+        Forme: Carré
+
+        tuiles {
+          9 x Deux
+        }
+        tuile Deux: deux
+
+        contrainte
+        action Pose 
+
+        win by blocked
+        `);
+        expect(game.cards.tuiles).toBe(9);
+        expect(game.action).toBe('Pose');
+    });
+});
