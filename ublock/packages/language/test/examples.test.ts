@@ -9,7 +9,7 @@ import type { Game } from '../src/generated/ast.js';
 const services = createUBlockServices(EmptyFileSystem).UBlock;
 
 async function assertModelNoErrors(modelText: string): Promise<Game> {
-    const services = createUBlockServices(EmptyFileSystem).Ublock;
+    const services = createUBlockServices(EmptyFileSystem).UBlock;
     const doc = await parseDocument<Game>(services, modelText);
     await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
     const model = doc.parseResult.value as Game;
@@ -19,7 +19,7 @@ async function assertModelNoErrors(modelText: string): Promise<Game> {
 
 /** Returns the lines where an error is reported. */
 async function assertModelErrors(modelText: string): Promise<number[]> {
-    const services = createUBlockServices(EmptyFileSystem).Ublock;
+    const services = createUBlockServices(EmptyFileSystem).UBlock;
     const doc = await parseDocument<Game>(services, modelText);
     await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
     const diagnostics = doc.diagnostics ?? [];
