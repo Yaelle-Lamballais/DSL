@@ -1,0 +1,26 @@
+import { describe, expect, test } from 'vitest';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import { EmptyFileSystem } from 'langium';
+import { parseDocument } from 'langium/test';
+import { createUBlockServices, isMove, type Game } from 'ublock-language';
+
+
+async function assertModelNoErrors(modelText: string): Promise<Game> {
+    const services = createUblockServices(EmptyFileSystem).Ublock;
+    const doc = await parseDocument(services, modelText);
+    await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
+    const model = doc.parseResult.value as Game;
+    expect(model.$document?.diagnostics?.length).toBe(0);
+    return model;
+}
+
+/** Returns the lines where an error is reported. */
+async function assertModelErrors(modelText: string): Promise<number[]> {
+    const services = createUblockServices(EmptyFileSystem).UBlock;
+    const doc = await parseDocument(services, modelText);
+    await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
+    const diagnostics = doc.diagnostics ?? [];
+    expect(diagnostics.length).toBeGreaterThan(0);
+    return diagnostics.map(d => d.range.start.line + 1);
+}
