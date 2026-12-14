@@ -3,14 +3,14 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { EmptyFileSystem } from 'langium';
 import { parseDocument } from 'langium/test';
-import { createUBlockServices, isMove, type Game } from 'ublock-language';
+import { createUBlockServices, isMove, type UBlock } from 'ublock-language';
 
 
-async function assertModelNoErrors(modelText: string): Promise<Game> {
+async function assertModelNoErrors(modelText: string): Promise<UBlock> {
     const services = createUblockServices(EmptyFileSystem).Ublock;
     const doc = await parseDocument(services, modelText);
     await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
-    const model = doc.parseResult.value as Game;
+    const model = doc.parseResult.value as UBlock;
     expect(model.$document?.diagnostics?.length).toBe(0);
     return model;
 }
