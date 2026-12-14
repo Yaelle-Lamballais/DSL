@@ -43,7 +43,7 @@ describe('Test the AST', () => {
         }
         tuile Deux: deux
 
-        contrainte
+        contrainte couleur
         action Pose 
 
         win by blocked
@@ -64,7 +64,7 @@ describe('Test the AST', () => {
         }
         tuile Deux: deux
 
-        contrainte
+        contrainte couleur
         action Pose 
 
         win by blocked
