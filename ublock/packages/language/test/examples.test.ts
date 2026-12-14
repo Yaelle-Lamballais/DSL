@@ -48,7 +48,7 @@ describe('Test the AST', () => {
 
         win by blocked
         `);
-        expect(game.cards.tuiles.length).toBe(1);
+        expect(game.tuiles.length).toBe(1);
         expect(game.action).toBe('Pose');
     });
     test('Domineering, test qui passe pas', async () => {
@@ -69,7 +69,7 @@ describe('Test the AST', () => {
 
         win by blocked
         `);
-        expect(game.cards.tuiles).toBe(9);
+        expect(game.tuiles.length).toBe(9);
         expect(game.action).toBe('Pose');
     });
 });
