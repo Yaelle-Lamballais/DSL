@@ -10,7 +10,6 @@ tuiles {
 }
 tuile Deux: deux
 
-contrainte
 action Pose 
 
 win by blocked
