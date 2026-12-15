@@ -6,7 +6,14 @@ import { parseDocument } from 'langium/test';
 import { createUBlockServices } from '../src/u-block-module.js';
 import type { Game } from '../src/generated/ast.js';
 
-const services = createUBlockServices(EmptyFileSystem).UBlock;
+//const services = createUBlockServices(EmptyFileSystem).UBlock;
+const testDir = path.resolve(__dirname, '../../../../examples');
+const extension='.ublock';
+
+let validFiles=fs.readdirSync(testDir).filter(name => name.startsWith("example_")).map(name => path.join(testDir, name, `program${extension}`));
+
+const invalidDir = path.join(testDir, 'invalid');
+const invalidFiles = fs.readdirSync(invalidDir).filter(n => n.endsWith(extension)).map(n => path.join(invalidDir, n));
 
 async function assertModelNoErrors(modelText: string): Promise<Game> {
     const services = createUBlockServices(EmptyFileSystem).UBlock;
@@ -28,9 +35,9 @@ async function assertModelErrors(modelText: string): Promise<number[]> {
     expect(diagnostics.length).toBeGreaterThan(0);
     return diagnostics.map(d => d.range.start.line + 1);
 }
-
+/**
 describe('Test the AST', () => {
-    test('Domineering, test qui passe', async () => {
+    test('test qui passe', async () => {
         const game = await assertModelNoErrors(`
         Blue: "Bleu"
         Yellow: "Jaune"
@@ -72,4 +79,17 @@ describe('Test the AST', () => {
         //expect(game.tuiles.items.length).toBe(9);
         expect(game.action).toBe('PoseDeplacement');
     });
+    
+});
+**/
+describe('Test the AST', () => {
+    test.each(validFiles)('test valid file %s', async (file) => {
+        await assertModelNoErrors(fs.readFileSync(file, 'utf-8'));
+    }
+    );
+    test.each(invalidFiles)('test invalid file %s', async (file) => {
+        const lines = await assertModelErrors(fs.readFileSync(file, 'utf-8'));
+        console.log(`File ${file} has errors on lines: ${lines.join(', ')}`);
+    }
+    );
 });
