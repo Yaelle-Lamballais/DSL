@@ -22,7 +22,9 @@ description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de F
 > - TP2 : **examples/invalid** - " Ajoutez quelques programmes que la grammaire doit rejeter (examples/invalid/), en commentant pourquoi."
 > - TP3 : **Q7->fin**
 
-
+> [!IMPORTANT] 
+> **TODO À LA FIN**
+> - revoir les UML (celui de base VS le généré) avec la grammaire
 
 > [!TIP]
 > **TP3** : pour lancer une génération d'un fichier .ublock à partir de la grammaire. Au préalable, il faut avoir écrit le fichier XXXXX.ublock qui définit les paramètres d'une partie (nb de joueur·euse·s, forme plateau...). Suite à ça, le fichier generated/XXXXX.js est créé. Le mot 'generate' peut être remplacé par 'ast' pour générer l'ast de XXXXX.ublock
