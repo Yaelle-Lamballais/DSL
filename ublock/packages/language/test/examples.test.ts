@@ -93,3 +93,26 @@ describe('Test the AST', () => {
     }
     );
 });
+
+const readBlocus= fs.readFileSync(path.join(testDir, 'example_blokus', `program${extension}`), 'utf-8');
+
+describe("Contenu de l'AST de blocus", () => {
+
+    test('4 joueurs', async () => {
+        const game = await assertModelNoErrors(readBlocus);
+        expect(game.redPlayer).toBeDefined();
+        expect(game.greenPlayer).toBeDefined();
+        expect(game.bluePlayer).toBeDefined();
+        expect(game.yellowPlayer).toBeDefined();
+    })
+
+    test('taille = 15', async () =>{
+        const game = await assertModelNoErrors(readBlocus);
+        expect(game.taille).toBe(15);
+    })
+
+    test('victoire par nb de points', async () => {
+        const game = await assertModelNoErrors(readBlocus);
+        expect(game.win).toBe('nbpoints');
+    });
+});
