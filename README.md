@@ -43,7 +43,9 @@ description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de F
 
 > [!NOTE]
 > pour récupérer ce qu'il y a sur la main sur une branche distante :
->  ```git switch (ou checkout?) ma_branche_distante
-git fetch origin
-git rebase origin/main
-git push -f origin ma_branche_distante ```
+>  ```
+>  git switch (ou checkout?) ma_branche_distante
+> git fetch origin
+> git rebase origin/main
+> git push -f origin ma_branche_distante
+>  ```
