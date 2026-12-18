@@ -18,9 +18,8 @@ Nous avons choisi de nous pencher sur la famille des jeux de bloquage, et plus p
 description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de Fairy-Stockfish…), rendu et jeu en TypeScript/JavaScript, IA et solveurs, formats et protocoles (PGN, FEN, UCI, SGF, GTP…), dont au moins 2 formats ou protocoles. Concluez en une demi-page : en quoi votre DSL se distingue-t-il de l’existant ?"
 > - TP1 : **docs/VARIABILITY.md** - "décrivez l’espace de variantes : ce qui varie, les contraintes entre ces variations, des configurations nommées (presets). Faites au moins aussi bien que Ludii, avec au moins 2 variantes que Ludii ne propose pas. Quand une variation est-elle fixée : à l’écriture du programme, au lancement d’une partie, en cours de partie ? C’est un choix technique, qui vous revient ; une variation fixée tard peut, elle aussi, changer les règles. Estimez le nombre de configurations, et lesquelles sont assez petites pour être résolues. Illustrez par 2–3 scénarios d’usage."
 > - TP2 : **docs/COVERAGE.md** - "un tableau règle → programmes qui l’utilisent. Une règle que rien n’utilise est à supprimer, ou elle signale un programme manquant."
-> - TP2 : **docs/SYNTAX.md** - "une à deux pages : apprendre votre DSL à quelqu’un qui connaît vos jeux mais pas votre langage. Du plus simple au plus riche, chaque construction illustrée par un extrait qui passe dans le playground. Testez-le : donnez-le à un autre groupe, ou à un LLM, avec la description d’une variante. Le programme obtenu passe-t-il ? Notez le résultat à la fin du tutoriel."
-> - TP2 : **examples/invalid** - " Ajoutez quelques programmes que la grammaire doit rejeter (examples/invalid/), en commentant pourquoi."
-> - TP4 : **tout**
+> - TP2 : **docs/SYNTAX.md** - "une à deux pages : apprendre votre DSL àexamples/invalid  quelqu’un qui connaît vos jeux mais pas votre langage. Du plus simple au plus riche, chaque construction illustrée par un extrait qui passe dans le playground. Testez-le : donnez-le à un autre groupe, ou à un LLM, avec la description d’une variante. Le programme obtenu passe-t-il ? Notez le résultat à la fin du tutoriel."
+> - TP4 : **exo1** (yaëlle), **exo2** (jeanne), **exo3** (léna)
 
 > [!IMPORTANT] 
 > **TODO À LA FIN**
