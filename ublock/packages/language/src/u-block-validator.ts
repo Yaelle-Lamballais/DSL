@@ -4,8 +4,8 @@
 - Le deck de tuiles ne peut pas être vide --> erreur 
 */
 
-import type { ValidationChecks } from 'langium';
-import type { UBlockAstType } from './generated/ast.js';
+import type { ValidationAcceptor, ValidationChecks } from 'langium';
+import type { Game, UBlockAstType } from './generated/ast.js';
 import type { UBlockServices } from './u-block-module.js';
 
 /**
@@ -28,14 +28,38 @@ export function registerValidationChecks(services: UBlockServices) {
  */
 export class UBlockValidator {
 
-    checkUpperCaseLetter((game: Game, accept: ValidationAcceptor): void {
-    const names = new Set<string>();
-        for (const t of game.tuiles) {
-            if (t.tuile.name.startsWith( t.tuile.name.charAt(0).toLowerCase())){
-              accept('warning', `Card '${t.tuile.name}' must start with an upper case letter`, { node: t, property: 'name' });
+    checkUpperCaseLetter(game: Game, accept: ValidationAcceptor): void {
+    //const names = new Set<string>();
+        for (const t of game.tuiles.entries) {
+            if (t.tuile.$nodeDescription?.name.startsWith( t.tuile.$nodeDescription?.name.charAt(0).toLowerCase())){
+              accept('warning', `Tile name '${t.tuile.$nodeDescription?.name}' must start with an upper case letter`, { node: t, property: 'tuile' });
             }
         }
-  }
+    }
+
+    checkTaille(game : Game, accept: ValidationAcceptor): void {
+        if(Number(game.taille) <= 0){
+            accept('error', `The board cannot have a size equal to'${game.taille}'. It must be strictly greater than 0`, { node: game, property: 'taille' })
+        }
+    }
+
+    checkDeckTuilesNotEmpty(game : Game, accept: ValidationAcceptor): void {
+        if(game.tuiles.entries.length == 0){
+            accept('error', `The list of tiles cannot be empty. The game must have at least one type of tiles.`, { node: game, property: 'tuiles'})
+        }else{
+            let positive_number_f_tiles : boolean = false
+            for(const t of game.tuiles.entries){
+                if(Number(t.count) > 0){
+                    positive_number_f_tiles = true
+                }
+            }
+            if( ! positive_number_f_tiles){
+                accept('error', `All the tiles declared in the list are set to 0 but this is not possible. The game must have at least one type of tiles.`, { node: game, property: 'tuiles'})
+            }
+        }
+    }
+
+
 
     /*
     checkPersonStartsWithCapital(person: Person, accept: ValidationAcceptor): void {
