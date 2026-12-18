@@ -20,7 +20,7 @@ description de jeux (Lud, GDL, RBG, ZRF de Zillions of Games, les variantes de F
 > - TP2 : **docs/COVERAGE.md** - "un tableau règle → programmes qui l’utilisent. Une règle que rien n’utilise est à supprimer, ou elle signale un programme manquant."
 > - TP2 : **docs/SYNTAX.md** - "une à deux pages : apprendre votre DSL à quelqu’un qui connaît vos jeux mais pas votre langage. Du plus simple au plus riche, chaque construction illustrée par un extrait qui passe dans le playground. Testez-le : donnez-le à un autre groupe, ou à un LLM, avec la description d’une variante. Le programme obtenu passe-t-il ? Notez le résultat à la fin du tutoriel."
 > - TP2 : **examples/invalid** - " Ajoutez quelques programmes que la grammaire doit rejeter (examples/invalid/), en commentant pourquoi."
-> - TP3 : **Q7->fin**
+> - TP4 : **tout**
 
 > [!IMPORTANT] 
 > **TODO À LA FIN**
