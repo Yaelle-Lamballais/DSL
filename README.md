@@ -10,6 +10,8 @@ Nous avons choisi de nous pencher sur la famille des jeux de bloquage, et plus p
 	- domineering : https://ludii.games/details.php?keyword=Domineering
 	- blocus
 
+Pour l'instant, on garde la grammaire telle qu'elle est (même imparfaite) et on avance.
+
 
 > [!IMPORTANT] 
 > **TODO**
