@@ -8,6 +8,7 @@ import { NodeFileSystem } from 'langium/node';
 import * as url from 'node:url';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
+import { generateRules } from './generator.js';
 const __dirname = url.fileURLToPath(new URL('.', import.meta.url));
 
 const packagePath = path.resolve(__dirname, '..', 'package.json');
@@ -48,7 +49,10 @@ export default function (): void {
         .command('ast')
         .argument('<file>', `source file (possible file extensions: ${fileExtensions})`)
         .description('prints the AST of the program as JSON')
-        .action(astAction);
+        .action(astAction);  
+
+    program.command('rules').argument('<file>', 'source file')
+      .description('prints the rules of the game, in English').action(rulesAction);
 
     program.parse(process.argv);
 }
@@ -58,6 +62,12 @@ export const astAction = async (fileName: string): Promise<void> => {
     const services = createUBlockServices(NodeFileSystem).UBlock;
     const model = await extractAstNode<Game>(fileName, services);
     console.log(services.serializer.JsonSerializer.serialize(model, { space: 2 }));
+};
+
+export const rulesAction = async (fileName: string): Promise<void> => {
+  const services = createUBlockServices(NodeFileSystem).UBlock;
+  const model = await extractAstNode<Game>(fileName, services);
+  console.log(generateRules(model));
 };
 
 
