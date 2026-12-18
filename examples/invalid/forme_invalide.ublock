@@ -1,0 +1,15 @@
+// error : line 6
+Blue: "Bleu"
+Yellow: "Jaune"
+
+Taille: 6
+Forme: Triangle
+
+tuiles {
+  9 x Deux
+}
+tuile Deux: deux
+
+action Pose 
+
+win by blocked
