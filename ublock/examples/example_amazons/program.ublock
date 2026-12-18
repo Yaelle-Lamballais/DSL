@@ -1,0 +1,19 @@
+game Amazons
+
+Blue: "Alice"
+Yellow: "Tom"
+
+Taille: 10
+Forme: Carré
+
+
+tuiles {
+  4 x Un
+  10 x Un
+}
+
+tuile Un : un
+
+action PoseDeplacement
+
+win by blocked
