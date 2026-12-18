@@ -1,4 +1,6 @@
-// error : line 2
+// error : line 4
+game Joueur invalide
+
 Mauve: "Bleu"
 Yellow: "Jaune"
 

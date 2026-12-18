@@ -2,6 +2,7 @@ grammar UBlock
 
 // -------LES JOUEUR.EUSES------------------------
 entry Game: 
+    'game' name=ID
     'Blue:' bluePlayer=STRING
     'Yellow:' yellowPlayer=STRING
     ('Red:' redPlayer=STRING)?

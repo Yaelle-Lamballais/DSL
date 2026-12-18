@@ -1,4 +1,6 @@
-// error : line 13
+// error : line 15
+game Action inconnue
+
 Blue: "Bleu"
 Yellow: "Jaune"
 
