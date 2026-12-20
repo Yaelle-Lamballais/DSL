@@ -1,4 +1,4 @@
-import type { Game } from 'u-block-language';
+import type { Game, Tuile } from 'u-block-language';
 import { expandToNode, expandToString, toString } from 'langium/generate';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -38,6 +38,33 @@ export function generateJavaScript(model: Game, filePath: string, destination: s
 }
 
 
+const SHAPES: Record<string, string> = {
+    un: 'a single square',
+    deux: 'a domino (2 squares)',
+    trois: 'a straight piece of 3 squares',
+    quatre: 'a straight piece of 4 squares',
+    l: 'a small L (3 squares)',
+    L: 'a big L (4 squares)',
+    carre: 'a 2x2 square',
+    Z: 'a Z piece',
+    T: 'a T piece',
+};
+
+const ORIENTATIONS = [
+    'in its default orientation',
+    'rotated 90° clockwise',
+    'rotated 180°',
+    'rotated 90° counter-clockwise',
+];
+
+function describeTile(tile: Tuile): string {
+    const shape = SHAPES[tile.forme] ?? tile.forme;
+    const orient = tile.orientation !== undefined
+        ? `, ${ORIENTATIONS[Number(tile.orientation)] ?? `orientation ${tile.orientation}`}`
+        : '';
+    return `${tile.name}: ${shape}${orient}`;
+}
+
 export function generateRules(game: Game): string {
     return expandToString`
         ${game.name}
@@ -48,35 +75,22 @@ export function generateRules(game: Game): string {
         ${game.redPlayer == undefined ? undefined : '- ' + game.redPlayer} 
         ${game.greenPlayer == undefined ? undefined : '- ' + game.greenPlayer}
 
-        The board is a ${game.forme} with a border size equal to ${game.taille}.
+        The board is a ${game.forme} with a border size of ${game.taille} cells.
 
-        You have ${game.tuile.length} tiles :
-        ${game.tuile.map(tile => `- ${tile.name}`).join('\n')}
+        Each player owns a set of tiles:
+        ${game.tuiles.entries.map(e => `- ${e.count} x ${e.tuile.ref ? describeTile(e.tuile.ref) : '?'}`).join('\n')}
 
+        Players play in turn. A tile can never be placed on a cell that is already occupied.
+        ${game.action === 'Pose'
+            ? 'On your turn you place one of your tiles on the board. You can\'t move your tiles once they are placed.'
+            : 'On your turn you either place one of your tiles on the board, or move a tile of yours that is already placed.'}
+        ${game.contraine.includes('coin')
+            ? 'A tile you place must touch by a corner, at least one tile of yours already on the board.' : undefined}
+        ${game.contraine.includes('couleur')
+            ? 'A tile you place can\'t share an edge with another tile of your own color.' : undefined}
+        
+        ${game.win === 'blocked'
+            ? 'A player who can\'t place any tile is blocked. The last player who is still able to play wins.'
+            : 'When every player is blocked, the game ends. Each occupied cell of a player scores 1 point, and the player with the most points wins.'}
     `;
-    /*
-    const total = game.deck.entries.reduce((sum, entry) => sum + (isConstant(entry.count) ? entry.count.value : 0), 0);
-    const deck = game.deck.entries.map(entry => `${text(entry.count)} ${entry.card.ref!.name}`).join(', ');
-    const params = game.params.map(param =>
-        `- <${param.name}>: from ${param.min} to ${param.max} (${param.default} if nothing is chosen).`);
-        */
-    /*return expandToString`
-        ${game.name}
-
-        ${open ? 'This description covers several games. Some numbers are chosen before the game starts:' : undefined}
-        ${open ? params.join('\n') + '\n' : undefined}
-        Two players play chess on a standard board, with all the classical moves.
-        ${open ? `The deck is shuffled: ${deck}.` : `The deck has ${total} cards, shuffled: ${deck}.`}
-        On your turn you draw one card and apply it:
-        ${game.cards.map(card => `- ${card.name}: you ${describe(card)}.`).join('\n')}
-
-        ${game.win === 'capture'
-            ? 'You win at once by capturing the enemy king.'
-            : 'You win by checkmate. Stalemate is a draw. A king is never captured.'}
-        ${game.win === 'capture' ? undefined : game.check === 'continues'
-            ? 'A move that gives check does not interrupt your series of moves.'
-            : 'A move that gives check ends your series of moves at once.'}
-        The game is a draw after 300 turns.
-         nb de cartes :  ${game.cards.length}
-    `;*/
 }

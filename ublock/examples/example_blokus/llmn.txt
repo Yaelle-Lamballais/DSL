@@ -1,0 +1,15 @@
+This game can be played with 2 to 4 players (blue, yellow, red, green) on a square board : 15x15.
+Each player has the same tiles : 
+- a single square 1*1
+- a 2*2 square
+- a domino 1*2
+- a straight piece of 3 squares 1*3
+- a straight piece of 4 squares 1*4
+- a small L (3 squares)
+- a big L (4 squares)
+- a T piece
+- a Z piece
+
+Each player has to start from a corner of the board. Each new piece posed should touch at least one corner of another piece owned by the player.
+
+When every player is blocked, the game ends. Each occupied cell of a player scores 1 point, and the player with the most points wins.
