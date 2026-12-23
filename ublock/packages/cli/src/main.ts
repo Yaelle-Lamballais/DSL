@@ -3,28 +3,35 @@ import { createUBlockServices, UBlockLanguageMetaData } from 'u-block-language';
 //import chalk from 'chalk';
 import { Command } from 'commander';
 import { extractAstNode } from './util.js';
-//import { generateJavaScript } from './generator.js';
-import { generateHtml} from './generator.js';
+
 import { NodeFileSystem } from 'langium/node';
 import * as url from 'node:url';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import { generateRules } from './generator.js';
+import { generateRules, generateHtml, writeHtml } from './generator.js';
 const __dirname = url.fileURLToPath(new URL('.', import.meta.url));
 
 const packagePath = path.resolve(__dirname, '..', 'package.json');
 const packageContent = await fs.readFile(packagePath, 'utf-8');
 
+
+// node packages/cli/bin/cli.js generate examples/example_domineering/program.ublock
 export const generateAction = async (fileName: string, opts: GenerateOptions): Promise<void> => {
     const services = createUBlockServices(NodeFileSystem).UBlock;
-    /*
+
+    // 1. on génère le model sous forme d'AST
+    //const model = await extractAstNode<Game>(fileName, services);
+    //const generatedFilePath = generateJavaScript(model, fileName, opts.destination);
+    //console.log(chalk.green(`JavaScript code generated successfully: ${generatedFilePath}`));
+
     const model = await extractAstNode<Game>(fileName, services);
-    const generatedFilePath = generateJavaScript(model, fileName, opts.destination);
-    console.log(chalk.green(`JavaScript code generated successfully: ${generatedFilePath}`));
-    */
-   const model = await extractAstNode<Game>(fileName, services);
-   await fs.mkdir('generated', { recursive: true });
-   await fs.writeFile(`generated/${model.name}.html`, generateHtml(model));
+    await fs.mkdir('generated', { recursive: true });
+    await fs.writeFile(`generated/${model.name}.html`, generateHtml(model));
+
+    // 2. on construit la page web
+    const game = await extractAstNode<Game>(fileName, services);
+    const file = writeHtml(game, opts.destination); 
+    console.log(`Page générée : ${file}`);
 };
 
 export type GenerateOptions = {
@@ -38,9 +45,6 @@ export default function (): void {
     program.version(JSON.parse(packageContent).version);
 
     const fileExtensions = UBlockLanguageMetaData.fileExtensions.join(', ');
-    // à écrire pour lancer : 
-    // 1. npm run build
-    // 2. node packages/cli/bin/cli.js generate examples/XXXX.ublock 
     program
         .command('generate')
         .argument('<file>', `source file (possible file extensions: ${fileExtensions})`)
@@ -48,9 +52,6 @@ export default function (): void {
         .description('generates JavaScript code that prints "Hello, {name}!" for each greeting in a source file')
         .action(generateAction);
 
-    // à écrire pour lancer :
-    // 1. npm run build
-    // 2. node packages/cli/bin/cli.js ast examples/XXXXX.ublock 
     program
         .command('ast')
         .argument('<file>', `source file (possible file extensions: ${fileExtensions})`)
@@ -63,7 +64,6 @@ export default function (): void {
     program.parse(process.argv);
 }
 
-// généré par claude car comment on devine sinon (pfffff)
 export const astAction = async (fileName: string): Promise<void> => {
     const services = createUBlockServices(NodeFileSystem).UBlock;
     const model = await extractAstNode<Game>(fileName, services);
@@ -82,7 +82,7 @@ export const rulesAction = async (fileName: string): Promise<void> => {
 {
   "$type": "Game",
   "bluePlayer": "Haymitch",
-  "yellowPlayer": "Katniss",      <--- les joueurs non renseignés car pas obligatoires sont pas présent (yeay)
+  "yellowPlayer": "Katniss",      <--- les joueurs non renseignés car pas obligatoires sont pas présents
   "taille": 8,
   "forme": "Hexagone",
   "tuiles": {
@@ -116,7 +116,7 @@ export const rulesAction = async (fileName: string): Promise<void> => {
       "forme": "L"
     }
   ],
-  "contraine": [
+  "contrainte": [
     "coin"
   ],
   "action": [
@@ -180,7 +180,7 @@ export const rulesAction = async (fileName: string): Promise<void> => {
       "forme": "T"
     }
   ],
-  "contraine": [
+  "contrainte": [
     "couleur"
   ],
   "action": [

@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: system-ui, sans-serif;
+    color: #1c1c1c;
+    background: #fff;
+}
+
+main {
+    max-width: 920px;
+    margin: auto;
+}
+
+.layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+section {
+    flex: 1 1 320px;
+    max-width: 440px;
+}
+
+aside {
+    flex: 1 1 280px;
+    display: grid;
+    gap: 8px;
+}
+
+#board {
+    position: relative;
+}
+
+#board.square {
+    border: 2px solid #333;
+}
+
+.hex .cell {
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    transform: scale(.95);
+}
+
+.cell {
+    position: absolute;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    background: #f0d9b5;
+    cursor: pointer;
+}
+
+.cell.dark {
+    background: #b58863;
+}
+
+.cell:disabled {
+    cursor: default;
+}
+
+.cell.p0 {
+    background: #2563c9;
+}
+
+.cell.p1 {
+    background: #f2c200;
+}
+
+.cell.preview {
+    box-shadow: inset 0 0 0 100px rgba(255, 255, 255, .45), inset 0 0 0 3px #222;
+}
+
+.cell.first-h {
+    border-radius: 40% 0 0 40%;
+}
+
+.cell.second-h {
+    border-radius: 0 40% 40% 0;
+}
+
+.cell.first-v {
+    border-radius: 40% 40% 0 0;
+}
+
+.cell.second-v {
+    border-radius: 0 0 40% 40%;
+}
+
+.panel {
+    background: #f1f4fb;
+    padding: 10px 14px;
+}
+
+h2 {
+    font-size: 1rem;
+    margin: 0 0 8px;
+}
+
+.panel p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+#players p {
+    margin-bottom: 6px;
+}
+
+#status {
+    font-weight: 700;
+}
+
+#history {
+    margin: 0;
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+#rules {
+    white-space: pre-line;
+}

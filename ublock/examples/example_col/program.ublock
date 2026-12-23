@@ -1,15 +1,15 @@
 // col (jeux décrit sur ludii)
 game Col
 
-Blue: "Alice"
-Yellow: "Tom"
+Blue: "Katniss"
+Yellow: "Haymitch"
 
 Taille: 5
 Forme: Hexagone
 
 
 tuiles {
-  1 x Un
+  20 x Un
 }
 
 tuile Un : un
