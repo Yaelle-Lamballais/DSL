@@ -1,9 +1,16 @@
+<<<<<<< Updated upstream
 import type { Game, Tuile } from 'u-block-language';
 import { expandToNode, expandToString, toString } from 'langium/generate';
+=======
+import type { Game } from 'u-block-language';
+//import { expandToNode, toString, expandToString } from 'langium/generate';
+import { expandToString } from 'langium/generate';
+>>>>>>> Stashed changes
 import * as fs from 'node:fs';
-import * as path from 'node:path';
-import { extractDestinationAndName } from './util.js';
+//import * as path from 'node:path';
+//import { extractDestinationAndName } from './util.js';
 
+/*
 export function generateJavaScript(model: Game, filePath: string, destination: string | undefined): string {
     const data = extractDestinationAndName(filePath, destination);
     const generatedFilePath = `${path.join(data.destination, data.name)}.js`;
@@ -16,6 +23,7 @@ export function generateJavaScript(model: Game, filePath: string, destination: s
     `.appendNewLineIfNotEmpty();
     */
 
+    /*
     const fileNode = expandToNode`
         "use strict";
 
@@ -36,6 +44,7 @@ export function generateJavaScript(model: Game, filePath: string, destination: s
     fs.writeFileSync(generatedFilePath, toString(fileNode));
     return generatedFilePath;
 }
+<<<<<<< Updated upstream
 
 
 const SHAPES: Record<string, string> = {
@@ -94,3 +103,25 @@ export function generateRules(game: Game): string {
             : 'When every player is blocked, the game ends. Each occupied cell of a player scores 1 point, and the player with the most points wins.'}
     `;
 }
+=======
+*/
+
+
+// node packages/cli/bin/cli.js generate examples/example_domineering/program.ublock
+
+export function generateHtml(game: Game): string {
+    // packages/cli/web/game.js, lu à partir de packages/cli/out/ (le code compilé)
+    const logic = fs.readFileSync(new URL('../web/game.js', import.meta.url), 'utf-8');
+    return expandToString`
+        <!DOCTYPE html>
+        <html lang="en"><head><meta charset="utf-8"><title>${game.name}</title></head>
+        <body><h1>${game.name}</h1>
+        <div id="board"></div><p id="status"></p>
+        <script>
+        const GAME = ${JSON.stringify({ name: game.name /* , … */ })};
+        ${logic}
+        </script>
+        </body></html>
+    `;
+}
+>>>>>>> Stashed changes

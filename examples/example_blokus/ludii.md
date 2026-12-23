@@ -1,1 +1,0 @@
-jeu du blokus

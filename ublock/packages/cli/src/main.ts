@@ -1,9 +1,10 @@
 import type { Game } from 'u-block-language';
 import { createUBlockServices, UBlockLanguageMetaData } from 'u-block-language';
-import chalk from 'chalk';
+//import chalk from 'chalk';
 import { Command } from 'commander';
 import { extractAstNode } from './util.js';
-import { generateJavaScript } from './generator.js';
+//import { generateJavaScript } from './generator.js';
+import { generateHtml} from './generator.js';
 import { NodeFileSystem } from 'langium/node';
 import * as url from 'node:url';
 import * as fs from 'node:fs/promises';
@@ -16,9 +17,14 @@ const packageContent = await fs.readFile(packagePath, 'utf-8');
 
 export const generateAction = async (fileName: string, opts: GenerateOptions): Promise<void> => {
     const services = createUBlockServices(NodeFileSystem).UBlock;
+    /*
     const model = await extractAstNode<Game>(fileName, services);
     const generatedFilePath = generateJavaScript(model, fileName, opts.destination);
     console.log(chalk.green(`JavaScript code generated successfully: ${generatedFilePath}`));
+    */
+   const model = await extractAstNode<Game>(fileName, services);
+   await fs.mkdir('generated', { recursive: true });
+   await fs.writeFile(`generated/${model.name}.html`, generateHtml(model));
 };
 
 export type GenerateOptions = {
