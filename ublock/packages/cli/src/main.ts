@@ -15,7 +15,7 @@ const packagePath = path.resolve(__dirname, '..', 'package.json');
 const packageContent = await fs.readFile(packagePath, 'utf-8');
 
 
-// node packages/cli/bin/cli.js generate examples/example_domineering/program.ublock
+// node packages/cli/bin/cli.js generate examples/example_{nom de la variante}/program.ublock
 export const generateAction = async (fileName: string, opts: GenerateOptions): Promise<void> => {
     const services = createUBlockServices(NodeFileSystem).UBlock;
 

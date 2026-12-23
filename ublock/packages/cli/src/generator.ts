@@ -40,7 +40,6 @@ export function generateJavaScript(model: Game, filePath: string, destination: s
 }
 
 // ------------------Les règles du jeu------------------
-// Variantes gérées : Domineering, Col
 
 const SHAPES: Record<string, string> = {
     un: 'a single square',
@@ -70,6 +69,7 @@ function describeTile(tile: Tuile): string {
 }
 
 export function generateRules(game: Game): string {
+    // texte afficher tel quel dans la page web :)
     return expandToString`
 
         The players are : 
@@ -99,8 +99,7 @@ export function generateRules(game: Game): string {
 }
 
 
-// --------------------La page web------------------------------------/
-// Variantes gérées : Domineering, Col
+// --------------------La page web------------------------------------
 
 // 1. Écrit <destination>/<nom du jeu>.html et renvoie son chemin.
 export function writeHtml(game: Game, destination = 'generated'): string {
@@ -115,6 +114,7 @@ function toConfig(game: Game) {
     const entry = game.tuiles.entries[0];
     const shape = entry.tuile.ref?.forme; // forme du plateau
 
+    // TODO : à rafiner pour les autres variantes
     const supported =
         game.action === 'Pose' 
         && game.win === 'blocked' 
@@ -127,26 +127,30 @@ function toConfig(game: Game) {
         throw new Error(`« ${game.name} » : seul le Domineering et Col sont gérés pour l'instant.`);
     }
     return {
+        // TODO : à rafiner pour les autres variantes
         name: game.name,
         players: [game.bluePlayer, game.yellowPlayer], 
         size: Number(game.taille),
         stock: Number(entry.count), // nombre de pièces par joueur
-        hex: game.forme === 'Hexagone',
+        hex: game.forme === 'Hexagone', // pour le Col
         domino: shape === 'deux',
         noSameColor: game.contrainte.includes('couleur'),
         rules: generateRules(game)
     };
 }
 
-// 3. Créer la page web
+// 3. Créer la page web (de base commune pour toutes les variantes)
 export function generateHtml(game: Game): string {
-    // lus depuis packages/cli/out/ (code compilé) du css et template (game.js)
+    // va chercher le css et template de toutes les variantes (game.js)
     const css = fs.readFileSync(new URL('../web/style.css', import.meta.url), 'utf-8');
     const js = fs.readFileSync(new URL('../web/game.js', import.meta.url), 'utf-8');
     
-    // évite qu'un nom de joueur contenant "</script>" casse la page
+    // évite qu'un nom de joueur contenant "</script>" casse la page (c'est claude qui dit ça)
     const gameConfig = toConfig(game)
     const config = JSON.stringify(gameConfig).replace(/</g, '\\u003c');
+
+    // TODO : à rafiner pour les autres variantes mais normalement pas trop
+    // pour Domineering qui a l'option de choisir l'orientation (contrairement à Col) : on a ${gameConfig.domino ? '' : 'hidden'}
     return `<!DOCTYPE html>
     <html lang="fr">
     <head>

@@ -1,5 +1,4 @@
-// description des propriétées d'une partie d'un jeu quelconque pour créer une page web 
-
+// description des propriétées d'une partie d'un jeu quelconque 
 const N = GAME.size;
 const $ = id => document.getElementById(id);
 const COLORS = ['Bleu', 'Jaune'];
@@ -13,7 +12,7 @@ const orientationOf = p => p === 0 ? $('orientation').value : ($('orientation').
 const DIRECTIONS = [[0, 1], [0, -1], [1, 0], [-1, 0], ...(GAME.hex ? [[1, -1], [-1, 1]] : [])];
 const key = (r, c) => `${r},${c}`;
 
-// Toutes les cases du plateau, sous la forme [ligne, colonne]
+// Dessiner le plateau : toutes les cases du plateau, sous la forme [ligne, colonne]
 function allCells() {
     const size = GAME.hex ? 2 * N - 1 : N;
     const cells = [];
@@ -25,7 +24,7 @@ function allCells() {
     return cells;
 }
 
-
+// TODO : surement à modifier si y a la containte "coin"
 // Case libre et, si la contrainte « couleur » est active, sans voisine de la couleur du joueur
 const isFree = (r, c, p) => board.get(key(r, c)) === null &&
     !(GAME.noSameColor && DIRECTIONS.some(([dr, dc]) => board.get(key(r + dr, c + dc)) === p));
@@ -51,6 +50,8 @@ const canPlay = p => stock[p] > 0 && allCells().some(([r, c]) => piece(r, c, p))
 const cellAt = (r, c) => cellElements.get(key(r, c));
 const coord = ([r, c]) => String.fromCharCode(65 + c) + (r + 1);
 
+
+// Pour avoir un preview au survolle de la souris quand le coup est possible
 function preview(r, c, on) {
     const move = winner === null && moveAt(r, c);
     if (move) move.forEach(([y, x]) => cellAt(y, x).classList.toggle('preview', on));
@@ -63,6 +64,7 @@ function play(r, c) {
         return;
     }
     const o = orientationOf(turn);
+    // TODO : peut etre a modifier quand on place des pièces qui ne sont ni domino ni un
     move.forEach(([y, x], i) => {
         board.set(key(y, x), turn);
         cellAt(y, x).classList.add('p' + turn);
@@ -76,12 +78,12 @@ function play(r, c) {
 }
 
 function update() {
-     if (!canPlay(turn)) winner = 1 - turn;
+    if (!canPlay(turn)) winner = 1 - turn;
     const detail = GAME.domino ? `, ${LABEL[orientationOf(turn)]}` : '';
     $('status').textContent = winner === null
         ? `${GAME.players[turn]}'s turn (${COLORS[turn]}${detail})`
         : `Game over: ${GAME.players[winner]} (${COLORS[winner]}) wins, ` +
-          `${GAME.players[1 - winner]} (${COLORS[1 - winner]}) can no longer play.`;
+        `${GAME.players[1 - winner]} (${COLORS[1 - winner]}) can no longer play.`;
     $('orientation').disabled = history.length > 0;
     $('players').replaceChildren(...GAME.players.map((name, p) => {
         const line = document.createElement('p');
@@ -97,7 +99,7 @@ function update() {
 }
 
 function newGame() {
-     const cells = allCells();
+    const cells = allCells();
     board = new Map(cells.map(([r, c]) => [key(r, c), null]));
     turn = 0; winner = null; history = []; stock = [GAME.stock, GAME.stock];
     cellElements.clear();
