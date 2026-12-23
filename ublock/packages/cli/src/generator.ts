@@ -1,16 +1,10 @@
-<<<<<<< Updated upstream
 import type { Game, Tuile } from 'u-block-language';
-import { expandToNode, expandToString, toString } from 'langium/generate';
-=======
-import type { Game } from 'u-block-language';
-//import { expandToNode, toString, expandToString } from 'langium/generate';
-import { expandToString } from 'langium/generate';
->>>>>>> Stashed changes
+import { expandToString, toString, expandToNode } from 'langium/generate';
 import * as fs from 'node:fs';
-//import * as path from 'node:path';
-//import { extractDestinationAndName } from './util.js';
+import * as path from 'node:path';
+import { extractDestinationAndName } from './util.js';
 
-/*
+
 export function generateJavaScript(model: Game, filePath: string, destination: string | undefined): string {
     const data = extractDestinationAndName(filePath, destination);
     const generatedFilePath = `${path.join(data.destination, data.name)}.js`;
@@ -23,7 +17,7 @@ export function generateJavaScript(model: Game, filePath: string, destination: s
     `.appendNewLineIfNotEmpty();
     */
 
-    /*
+    
     const fileNode = expandToNode`
         "use strict";
 
@@ -33,7 +27,7 @@ export function generateJavaScript(model: Game, filePath: string, destination: s
         console.log('Taille du plateau: ${model.taille}');
         console.log('Forme du plateau: ${model.forme}');
         console.log('Les tuiles définies pour cette partie : ${model.tuiles}');
-        console.log('contraintes ?: ${model.contraine}');
+        console.log('contraintes ?: ${model.contrainte}');
         console.log('actions possibles: ${model.action}');
         console.log('win ?: ${model.win}');
     `.appendNewLineIfNotEmpty();
@@ -44,8 +38,9 @@ export function generateJavaScript(model: Game, filePath: string, destination: s
     fs.writeFileSync(generatedFilePath, toString(fileNode));
     return generatedFilePath;
 }
-<<<<<<< Updated upstream
 
+// ------------------Les règles du jeu------------------
+// Variantes gérées : Domineering, Col
 
 const SHAPES: Record<string, string> = {
     un: 'a single square',
@@ -76,7 +71,6 @@ function describeTile(tile: Tuile): string {
 
 export function generateRules(game: Game): string {
     return expandToString`
-        ${game.name}
 
         The players are : 
         - ${game.bluePlayer}
@@ -89,13 +83,13 @@ export function generateRules(game: Game): string {
         Each player owns a set of tiles:
         ${game.tuiles.entries.map(e => `- ${e.count} x ${e.tuile.ref ? describeTile(e.tuile.ref) : '?'}`).join('\n')}
 
-        Players play in turn. A tile can never be placed on a cell that is already occupied.
+        Players play in turn. Each player places tiles in one orientation only (horizontal or vertical), chosen before the first move. A tile can never be placed on a cell that is already occupied.
         ${game.action === 'Pose'
             ? 'On your turn you place one of your tiles on the board. You can\'t move your tiles once they are placed.'
             : 'On your turn you either place one of your tiles on the board, or move a tile of yours that is already placed.'}
-        ${game.contraine.includes('coin')
+        ${game.contrainte.includes('coin')
             ? 'A tile you place must touch by a corner, at least one tile of yours already on the board.' : undefined}
-        ${game.contraine.includes('couleur')
+        ${game.contrainte.includes('couleur')
             ? 'A tile you place can\'t share an edge with another tile of your own color.' : undefined}
         
         ${game.win === 'blocked'
@@ -103,25 +97,102 @@ export function generateRules(game: Game): string {
             : 'When every player is blocked, the game ends. Each occupied cell of a player scores 1 point, and the player with the most points wins.'}
     `;
 }
-=======
-*/
 
 
-// node packages/cli/bin/cli.js generate examples/example_domineering/program.ublock
+// --------------------La page web------------------------------------/
+// Variantes gérées : Domineering, Col
 
+// 1. Écrit <destination>/<nom du jeu>.html et renvoie son chemin.
+export function writeHtml(game: Game, destination = 'generated'): string {
+    const file = path.join(destination, `${game.name}.html`);
+    fs.mkdirSync(destination, { recursive: true });
+    fs.writeFileSync(file, generateHtml(game));
+    return file;
+}
+
+// 2. Configurer le jeu à partir de l'AST avec les règles du jeu
+function toConfig(game: Game) {
+    const entry = game.tuiles.entries[0];
+    const shape = entry.tuile.ref?.forme; // forme du plateau
+
+    const supported =
+        game.action === 'Pose' 
+        && game.win === 'blocked' 
+        && game.tuiles.entries.length === 1 
+        && (shape === 'un' || (shape === 'deux' && game.forme === 'Carré'))
+        && !game.redPlayer && !game.greenPlayer // à enlever/mettre en optionnel pour blockus
+        && !game.contrainte.includes('coin'); 
+        
+    if (!supported) {
+        throw new Error(`« ${game.name} » : seul le Domineering et Col sont gérés pour l'instant.`);
+    }
+    return {
+        name: game.name,
+        players: [game.bluePlayer, game.yellowPlayer], 
+        size: Number(game.taille),
+        stock: Number(entry.count), // nombre de pièces par joueur
+        hex: game.forme === 'Hexagone',
+        domino: shape === 'deux',
+        noSameColor: game.contrainte.includes('couleur'),
+        rules: generateRules(game)
+    };
+}
+
+// 3. Créer la page web
 export function generateHtml(game: Game): string {
-    // packages/cli/web/game.js, lu à partir de packages/cli/out/ (le code compilé)
-    const logic = fs.readFileSync(new URL('../web/game.js', import.meta.url), 'utf-8');
-    return expandToString`
-        <!DOCTYPE html>
-        <html lang="en"><head><meta charset="utf-8"><title>${game.name}</title></head>
-        <body><h1>${game.name}</h1>
-        <div id="board"></div><p id="status"></p>
+    // lus depuis packages/cli/out/ (code compilé) du css et template (game.js)
+    const css = fs.readFileSync(new URL('../web/style.css', import.meta.url), 'utf-8');
+    const js = fs.readFileSync(new URL('../web/game.js', import.meta.url), 'utf-8');
+    
+    // évite qu'un nom de joueur contenant "</script>" casse la page
+    const gameConfig = toConfig(game)
+    const config = JSON.stringify(gameConfig).replace(/</g, '\\u003c');
+    return `<!DOCTYPE html>
+    <html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>${game.name}</title>
+        <style>
+        ${css}
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>${game.name}</h1>
+            <div class="layout">
+                <section>
+                <div id="board"></div>
+                <p id="status" aria-live="polite"></p>
+                <button id="restart">New game</button>
+                </section>
+                <aside>
+                <div class="panel">
+                    <h2>Players</h2>
+                    <div id="players"></div>
+                    <label ${gameConfig.domino ? '' : 'hidden'}>Orientation of the first player
+                    <select id="orientation">
+                        <option value="h">horizontal</option>
+                        <option value="v">vertical</option>
+                    </select>
+                    </label>
+                </div>
+                <div class="panel">
+                    <h2>Rules</h2>
+                    <p id="rules"></p>
+                </div>
+                <div class="panel">
+                    <h2>History</h2>
+                    <ol id="history"></ol>
+                </div>
+                </aside>
+            </div>
+        </main>
         <script>
-        const GAME = ${JSON.stringify({ name: game.name /* , … */ })};
-        ${logic}
+        const GAME = ${config};
+        ${js}
         </script>
-        </body></html>
+    </body>
+    </html>
     `;
 }
->>>>>>> Stashed changes
