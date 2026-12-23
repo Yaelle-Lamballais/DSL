@@ -7,10 +7,10 @@ import { createUBlockServices } from '../src/u-block-module.js';
 import type { Game } from '../src/generated/ast.js';
 
 //const services = createUBlockServices(EmptyFileSystem).UBlock;
-const testDir = path.resolve(__dirname, '../../../../examples');
-const extension='.ublock';
+const testDir = path.resolve(__dirname, '../../../examples');
+const extension = '.ublock';
 
-let validFiles=fs.readdirSync(testDir).filter(name => name.startsWith("example_")).map(name => path.join(testDir, name, `program${extension}`));
+let validFiles = fs.readdirSync(testDir).filter(name => name.startsWith("example_")).map(name => path.join(testDir, name, `program${extension}`));
 
 const invalidDir = path.join(testDir, 'invalid');
 const invalidFiles = fs.readdirSync(invalidDir).filter(n => n.endsWith(extension)).map(n => path.join(invalidDir, n));
@@ -21,8 +21,8 @@ async function assertModelNoErrors(modelText: string): Promise<Game> {
     await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
     const model = doc.parseResult.value as Game;
     expect(model.$document?.diagnostics?.map(d =>
-    `ligne ${d.range.start.line + 1}, col ${d.range.start.character + 1} : ${d.message}`
-)).toEqual([]);
+        `ligne ${d.range.start.line + 1}, col ${d.range.start.character + 1} : ${d.message}`
+    )).toEqual([]);
     return model;
 }
 
@@ -94,7 +94,7 @@ describe('Test the AST', () => {
     );
 });
 
-const readBlocus= fs.readFileSync(path.join(testDir, 'example_blokus', `program${extension}`), 'utf-8');
+const readBlocus = fs.readFileSync(path.join(testDir, 'example_blokus', `program${extension}`), 'utf-8');
 
 describe("Contenu de l'AST de blocus", () => {
 
@@ -106,7 +106,7 @@ describe("Contenu de l'AST de blocus", () => {
         expect(game.yellowPlayer).toBeDefined();
     })
 
-    test('taille = 15', async () =>{
+    test('taille = 15', async () => {
         const game = await assertModelNoErrors(readBlocus);
         expect(game.taille).toBe(15);
     })
